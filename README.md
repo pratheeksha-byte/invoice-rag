@@ -1,6 +1,9 @@
 # Client Docs Q&A (Messy-data RAG)
 
-> **Live demo:** _add link here_ · **Demo video:** _add link here_
+> **Live demo: https://invoice-rag-yvsa.onrender.com
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/9e26b672-be92-48b7-82e7-de9c1d605114" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/05f0748b-69c5-4da5-9964-bfe4b394a0c0" />
+
 
 A question-answering assistant for a (mock) client, **Acme Retail Pvt Ltd**, whose finance team wastes time hunting through invoices, vendor contracts, ledgers and forwarded emails. Ask a question in plain English, get a short answer with the exact source passages. If the documents don't contain the answer, it says so instead of guessing.
 
