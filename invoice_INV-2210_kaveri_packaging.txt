@@ -1,0 +1,15 @@
+TAX INVOICE
+Vendor: Kaveri Packaging Industries, Hosur
+GSTIN: 33AABCK5678M1Z2
+Invoice No: INV-2210
+Date: 02-Nov-2026
+Bill To: Acme Retail Pvt Ltd
+
+Item                 Qty    Rate     Amount
+Corrugated boxes     2000   22       44,000
+Tape rolls           200    45       9,000
+
+Subtotal: Rs 53,000
+GST @ 18%: Rs 9,540
+Total: Rs 62,540
+Payment terms: Net 15 days

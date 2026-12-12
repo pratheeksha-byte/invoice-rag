@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Client Docs Q&A</title>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f6f7f9; margin: 0; color: #1d2330; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+    h1 { font-size: 22px; margin-bottom: 4px; }
+    .sub { color: #5b6475; margin-bottom: 20px; font-size: 14px; }
+    form { display: flex; gap: 8px; }
+    input { flex: 1; padding: 12px; border: 1px solid #cfd5e0; border-radius: 8px; font-size: 15px; }
+    button { padding: 12px 18px; border: 0; border-radius: 8px; background: #2f5bea; color: #fff; font-size: 15px; cursor: pointer; }
+    button:disabled { opacity: .6; }
+    .card { background: #fff; border: 1px solid #e1e5ec; border-radius: 10px; padding: 16px; margin-top: 16px; }
+    .answer { font-size: 16px; line-height: 1.5; white-space: pre-wrap; }
+    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 99px; background: #fdeccb; color: #8a5a00; margin-bottom: 8px; }
+    .src { border-top: 1px solid #eef0f4; padding-top: 10px; margin-top: 10px; font-size: 13px; color: #4a5366; }
+    .src b { color: #1d2330; }
+    pre { white-space: pre-wrap; margin: 6px 0 0; font-family: inherit; }
+    .chips { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { font-size: 13px; padding: 6px 10px; background: #eaeefc; border-radius: 99px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState } = React;
+    const EXAMPLES = [
+      "What is the total on INV-1042?",
+      "What is the late payment penalty in the supply contract?",
+      "Which invoice is overdue?",
+      "Why should payment for INV-2210 be held?",
+      "What is the GSTIN of Lakshmi Textiles?"
+    ];
+
+    function App() {
+      const [q, setQ] = useState("");
+      const [res, setRes] = useState(null);
+      const [loading, setLoading] = useState(false);
+      const [err, setErr] = useState("");
+
+      async function ask(question) {
+        if (!question.trim()) return;
+        setLoading(true); setErr(""); setRes(null);
+        try {
+          const r = await fetch("/ask", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question })
+          });
+          if (!r.ok) {
+            let msg = "Server error " + r.status;
+            try { const j = await r.json(); if (j.detail) msg = j.detail; } catch (e) {}
+            throw new Error(msg);
+          }
+          setRes(await r.json());
+        } catch (e) { setErr(e.message); }
+        setLoading(false);
+      }
+
+      return (
+        <div className="wrap">
+          <h1>Client Docs Q&amp;A</h1>
+          <div className="sub">Ask about invoices, contracts, ledgers and emails. Every answer shows its sources.</div>
+          <form onSubmit={e => { e.preventDefault(); ask(q); }}>
+            <input value={q} onChange={e => setQ(e.target.value)} placeholder="Ask a question..." />
+            <button disabled={loading}>{loading ? "Thinking..." : "Ask"}</button>
+          </form>
+          <div className="chips">
+            {EXAMPLES.map(x => <span key={x} className="chip" onClick={() => { setQ(x); ask(x); }}>{x}</span>)}
+          </div>
+          {err && <div className="card">Error: {err}</div>}
+          {res && (
+            <div className="card">
+              {res.abstained && <div className="badge">Not found in documents</div>}
+              <div className="answer">{res.answer}</div>
+              {res.sources.map(s => (
+                <div className="src" key={s.n}>
+                  <b>[{s.n}] {s.source}</b> (page {s.page})
+                  {s.duplicates && s.duplicates.length > 0 && <span> · also saved as: {s.duplicates.join(", ")}</span>}
+                  <pre>{s.text}</pre>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>

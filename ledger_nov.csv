@@ -1,0 +1,4 @@
+invoice_no,vendor,amount_inr,status
+INV-1042,Sri Balaji Traders,115640,Paid
+INV-2210,Kaveri Packaging Industries,62540,Pending
+INV-3305,Lakshmi Textiles,27800,Overdue

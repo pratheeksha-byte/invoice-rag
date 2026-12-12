@@ -1,0 +1,18 @@
+[
+  {"q": "What is the total amount on invoice INV-1042?",
+   "expected_source": "invoice_INV-1042_sri_balaji_traders.txt", "keywords": ["115640", "1,15,640"]},
+  {"q": "What are the payment terms for the Kaveri Packaging invoice?",
+   "expected_source": "invoice_INV-2210_kaveri_packaging.txt", "keywords": ["net 15", "15 days"]},
+  {"q": "What penalty applies for late payments under the supply agreement?",
+   "expected_source": "contract_vendor_supply_agreement.txt", "keywords": ["1.5%"]},
+  {"q": "How many days notice is needed to terminate the vendor contract?",
+   "expected_source": "contract_vendor_supply_agreement.txt", "keywords": ["60 days", "60"]},
+  {"q": "Which invoice is overdue?",
+   "expected_source": "ledger_nov.csv", "keywords": ["inv-3305", "lakshmi"]},
+  {"q": "Why should we hold payment on INV-2210?",
+   "expected_source": "email_kaveri_shortage.txt", "keywords": ["credit note", "short"]},
+  {"q": "What is the GSTIN of Lakshmi Textiles?",
+   "expected_source": null, "keywords": [], "unanswerable": true},
+  {"q": "What is the CEO's phone number?",
+   "expected_source": null, "keywords": [], "unanswerable": true}
+]

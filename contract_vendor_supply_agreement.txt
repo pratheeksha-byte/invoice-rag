@@ -1,0 +1,9 @@
+VENDOR SUPPLY AGREEMENT
+
+This agreement is between Acme Retail Pvt Ltd (Buyer) and Sri Balaji Traders (Vendor).
+
+1. Effective date: 1 January 2026. Term: 24 months.
+2. Payment: Buyer pays within the period stated on each invoice. Late payments attract a penalty of 1.5% per month on the outstanding amount.
+3. Price revision: Vendor may revise prices once per year, capped at 5% of the existing rate.
+4. Termination: Either party may terminate by giving 60 days written notice.
+5. Governing law: Courts at Chennai have exclusive jurisdiction.
