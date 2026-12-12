@@ -54,16 +54,13 @@ python -m eval.run_eval       # runs the evaluation, writes eval/results.md
 - **Abstains** with a fixed phrase when evidence is missing
 
 ## Evaluation
-_Paste the table from `eval/results.md` here after running the eval._
 
 | Metric | Result |
 |---|---|
-| Retrieval hit rate | x/y |
-| Answer accuracy | x/y |
-| Correct abstentions | x/y |
+| Retrieval hit rate | 18/20 |
+| Answer accuracy | 15/20 |
+| Correct abstentions | 4/5 |
 
-## What I changed after "client feedback"
-_Fill this in as you test (see `docs/edge_cases.md`). Example: "Finance said answers were too long, so I limited answers to short and precise."_
 
 ## Known limits and next steps
 - Add a cross-encoder reranker (hook marked in `src/retriever.py`)
